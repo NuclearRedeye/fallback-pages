@@ -27,7 +27,7 @@ test: build
 	@echo "Testing $(PROJECT):local..."
 	@$(DOCKER_RUN) --detach --name $(PROJECT)-test $(PROJECT):local > /dev/null
 	@trap 'docker stop $(PROJECT)-test > /dev/null' EXIT; \
-	curl --silent --show-error --fail --retry 5 --retry-connrefused --retry-delay 1 \
+	curl --silent --show-error --fail --retry 5 --retry-all-errors --retry-delay 1 \
 		--output /dev/null http://localhost:$(PORT)/under-construction/
 
 # Target that builds and serves the pages locally.
