@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/London",
+  "dependencyDashboard": true,
+
+  "description": "Renovate's default gitAuthor is Mend-owned. Setting it keeps the commits attributable, and Renovate needs it to recognise its own branches as unmodified.",
+  "gitAuthor": "Renovate Bot <renovate@mneah.com>",
+
+  "packageRules": [
+    {
+      "description": "Pin to immutable digests, so the base image's security rebuilds arrive as digest updates.",
+      "matchManagers": ["dockerfile", "github-actions"],
+      "pinDigests": true
+    },
+    {
+      "description": "make test builds the image, runs it locked down and fetches a page, which is enough to trust a non-major base image update. Action updates stay manual: the PR check skips login and publish.",
+      "matchManagers": ["dockerfile"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "automerge": true,
+      "automergeStrategy": "squash"
+    }
+  ]
+}
