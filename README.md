@@ -1,6 +1,6 @@
 # Fallback Pages
 
-Holding pages, served when a site isn't there yet, packaged as a container image.
+Holding and error pages, served when a site isn't there yet or is down, packaged as a container image.
 
 ## Licence
 
