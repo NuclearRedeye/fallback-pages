@@ -3,27 +3,40 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
     <title>To Be Continued...</title>
+    <!-- Stops the browser requesting /favicon.ico from the site that isn't there -->
+    <link rel="icon" href="data:,">
     <style>
       body {
         font-family: 'Courier New', Courier, monospace;
-        background-color: #EAE7DC;
-        color: #E85A4F;
+        background-color: #1A1A1A;
+        color: #FF9B00;
         margin: 0;
         padding: 1rem;
         box-sizing: border-box;
         min-height: 100vh;
+        min-height: 100dvh;
         display: flex;
         align-items: center;
         justify-content: center;
+        text-align: center;
+      }
+      main {
+        max-width: 40rem;
+      }
+      .quote {
+        font-size: 1.5rem;
       }
     </style>
   </head>
   <body>
-    <div>
-      <p>Hey, Mr. Freeman.</p>
-      <p>I had a bunch of messages for you, but we had a system crash about 20 minutes ago, and I'm still trying to find my files.</p>
-      <p>Just one of those days, I guess...</p>
-    </div>
+    <main>
+      <h1 class="quote">
+        Hey, Mr. Freeman.<br>
+        I had a bunch of messages for you, but we had a system crash about 20 minutes ago, and I'm still trying to find my files.<br>
+        Just one of those days, I guess...
+      </h1>
+    </main>
   </body>
 </html>
