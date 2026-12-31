@@ -1,4 +1,5 @@
-PROJECT := $(notdir $(CURDIR))
+# Hard-coded: the checkout folder differs in worktrees and other clones.
+PROJECT := fallback-pages
 REVISION := $(shell git rev-parse --short HEAD)
 IMAGE ?= ghcr.io/nuclearredeye/$(PROJECT)
 CHANNEL ?= main
